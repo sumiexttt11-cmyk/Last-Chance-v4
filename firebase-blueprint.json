@@ -1,0 +1,293 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player profile, wallet balances, and lifetime esports statistics",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "Google account email" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "username": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "ign": { "type": "string", "description": "In-Game Name" },
+        "inGameUid": { "type": "string", "description": "In-Game UID" },
+        "referralCode": { "type": "string" },
+        "referredByCode": { "type": "string" },
+        "depositBalance": { "type": "number" },
+        "winningBalance": { "type": "number" },
+        "matchesPlayed": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "totalEarnings": { "type": "number" },
+        "referralCount": { "type": "integer" },
+        "referralEarnings": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId", "email", "firstName", "lastName", "username", "mobileNumber",
+        "ign", "inGameUid", "referralCode", "depositBalance", "winningBalance",
+        "matchesPlayed", "totalKills", "totalEarnings", "referralCount",
+        "referralEarnings", "createdAt", "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII leaderboard statistics for ranked players",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "ign": { "type": "string" },
+        "matchesPlayed": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "totalEarnings": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "ign", "matchesPlayed", "totalKills", "totalEarnings", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Ledger entry for credits, debits, deposits, withdrawals, entry fees, and winnings",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["DEPOSIT", "WITHDRAWAL", "ENTRY_FEE", "WINNING", "REFERRAL_BONUS", "REFUND"] },
+        "amount": { "type": "number" },
+        "credit": { "type": "boolean" },
+        "balanceType": { "type": "string", "enum": ["DEPOSIT", "WINNING"] },
+        "status": { "type": "string", "enum": ["COMPLETED", "PENDING", "REJECTED"] },
+        "title": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "amount", "credit", "balanceType", "status", "title", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Real-time notification including room release credentials",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["ROOM_RELEASE", "WALLET", "SYSTEM"] },
+        "contestId": { "type": "string" },
+        "contestTitle": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "read", "createdAt"]
+    },
+    "Contest": {
+      "title": "Contest",
+      "description": "Esports tournament or custom room match",
+      "type": "object",
+      "properties": {
+        "matchNumber": { "type": "string" },
+        "title": { "type": "string" },
+        "gameMode": { "type": "string", "enum": ["BR_FULL_MAP", "CS_1V1_2V2", "BR_SURVIVAL", "LW_1V1_2V2", "BR_SURVIVAL_2", "CS_ONETAP"] },
+        "mapName": { "type": "string" },
+        "teamType": { "type": "string" },
+        "scheduleLabel": { "type": "string" },
+        "entryFee": { "type": "number" },
+        "prizePool": { "type": "number" },
+        "perKill": { "type": "number" },
+        "maxSpots": { "type": "integer" },
+        "joinedSpots": { "type": "integer" },
+        "status": { "type": "string", "enum": ["UPCOMING", "LIVE", "COMPLETED"] },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "roomReleased": { "type": "boolean" },
+        "minLevel": { "type": "integer" },
+        "bannedGuns": { "type": "string" },
+        "bannedCharacters": { "type": "string" },
+        "recordingRequired": { "type": "boolean" },
+        "antiTeamingRule": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "matchNumber", "title", "gameMode", "mapName", "teamType", "scheduleLabel",
+        "entryFee", "prizePool", "perKill", "maxSpots", "joinedSpots", "status",
+        "roomReleased", "minLevel", "bannedGuns", "bannedCharacters",
+        "recordingRequired", "antiTeamingRule", "createdAt", "updatedAt"
+      ]
+    },
+    "ContestEntry": {
+      "title": "ContestEntry",
+      "description": "Player registration inside a contest",
+      "type": "object",
+      "properties": {
+        "contestId": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "ign": { "type": "string" },
+        "inGameUid": { "type": "string" },
+        "entryFeePaid": { "type": "number" },
+        "kills": { "type": "integer" },
+        "winningsAwarded": { "type": "number" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contestId", "userId", "username", "ign", "inGameUid", "entryFeePaid", "kills", "winningsAwarded", "joinedAt"]
+    },
+    "JoinedContest": {
+      "title": "JoinedContest",
+      "description": "Denormalized player joined match summary with room credentials",
+      "type": "object",
+      "properties": {
+        "contestId": { "type": "string" },
+        "userId": { "type": "string" },
+        "matchNumber": { "type": "string" },
+        "title": { "type": "string" },
+        "gameMode": { "type": "string" },
+        "mapName": { "type": "string" },
+        "scheduleLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["UPCOMING", "LIVE", "COMPLETED"] },
+        "entryFee": { "type": "number" },
+        "prizePool": { "type": "number" },
+        "perKill": { "type": "number" },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "roomReleased": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "contestId", "userId", "matchNumber", "title", "gameMode", "mapName",
+        "scheduleLabel", "status", "entryFee", "prizePool", "perKill",
+        "roomReleased", "joinedAt", "updatedAt"
+      ]
+    },
+    "DepositRequest": {
+      "title": "DepositRequest",
+      "description": "UTR deposit recharge request pending admin approval",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "ign": { "type": "string" },
+        "amount": { "type": "number" },
+        "utrNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "ign", "amount", "utrNumber", "status", "createdAt", "updatedAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "UPI withdrawal request from winning balance",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "ign": { "type": "string" },
+        "amount": { "type": "number" },
+        "upiId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "ign", "amount", "upiId", "status", "createdAt", "updatedAt"]
+    },
+    "ReferralCodeLookup": {
+      "title": "ReferralCodeLookup",
+      "description": "Maps unique referral code to referrer UID",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "createdAt"]
+    },
+    "ReferralRecord": {
+      "title": "ReferralRecord",
+      "description": "Tracks completed player referral events",
+      "type": "object",
+      "properties": {
+        "referrerUid": { "type": "string" },
+        "referredUid": { "type": "string" },
+        "referredUsername": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "rewardAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerUid", "referredUid", "referredUsername", "referralCode", "rewardAmount", "createdAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Admin-configured UPI payment, QR code, deposit limits, and support links",
+      "type": "object",
+      "properties": {
+        "upiId": { "type": "string" },
+        "payeeName": { "type": "string" },
+        "qrCodeBase64": { "type": "string" },
+        "minDeposit": { "type": "number" },
+        "maxDeposit": { "type": "number" },
+        "minWithdraw": { "type": "number" },
+        "whatsappUrl": { "type": "string" },
+        "telegramUrl": { "type": "string" },
+        "referralBonus": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["upiId", "payeeName", "minDeposit", "maxDeposit", "minWithdraw", "whatsappUrl", "telegramUrl", "referralBonus", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and wallet balances"
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "User wallet transaction ledger"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "User alerts and room credential releases"
+    },
+    "/users/{userId}/joined_contests/{contestId}": {
+      "schema": { "$ref": "#/entities/JoinedContest" },
+      "description": "User joined contests with released room credentials"
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Non-PII public player leaderboard stats"
+    },
+    "/referral_codes/{code}": {
+      "schema": { "$ref": "#/entities/ReferralCodeLookup" },
+      "description": "Referral code lookup index"
+    },
+    "/referrals/{referralId}": {
+      "schema": { "$ref": "#/entities/ReferralRecord" },
+      "description": "Referral history records"
+    },
+    "/contests/{contestId}": {
+      "schema": { "$ref": "#/entities/Contest" },
+      "description": "Esports tournament matches"
+    },
+    "/contests/{contestId}/entries/{userId}": {
+      "schema": { "$ref": "#/entities/ContestEntry" },
+      "description": "Player registrations for a contest"
+    },
+    "/deposit_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/DepositRequest" },
+      "description": "Pending and processed UTR recharge requests"
+    },
+    "/withdrawal_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Pending and processed UPI withdrawal requests"
+    },
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Global payment and support configuration"
+    }
+  }
+}

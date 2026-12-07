@@ -1,0 +1,6 @@
+{
+  "name": "Last Chance",
+  "description": "Esports tournament and custom-room app with real-time match lobbies, room credentials, wallet recharge and withdrawal, referrals, leaderboard, and admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
